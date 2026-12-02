@@ -699,5 +699,16 @@ async function enviar() {
 })();
 </script>
 <script src="mejoras.js"></script>
+<script src="integra-auth.js?v=2"></script>
+<script>
+(function(){
+  IntegraAuth.init({sistema:'chequeo-equipos-zg',grupo:'zg',empresa:'ZG SpA',microsoft:false,
+    sinVinculo:'Cuenta verificada. Para dejarla vinculada a su RUT, entre una vez al portal de capacitaciones con su RUT y su clave. Después aquí entra con un toque.',
+    alIngresar:function(rut,clave){var i=document.getElementById('rut');if(i){i.value=rut;entrarRut();}return true;}});
+  var or=render;
+  render=function(){or.apply(this,arguments);var i=document.getElementById('rut');if(i)IntegraAuth.montar(i.closest('.card'));};
+  var i0=document.getElementById('rut');if(i0)IntegraAuth.montar(i0.closest('.card'));
+})();
+</script>
 </body>
 </html>
